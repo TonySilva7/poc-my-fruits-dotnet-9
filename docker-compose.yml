@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=MyFruits;User ID=sa;Password=tony123;TrustServerCertificate=true"
+      ConnectionStrings__Postgres: "<placeholder>"
+      ConnectionStrings__MySql: "<placeholder>"
+      Jwt__SigningKey: "CHANGE-ME-IMMEDIATELY-TO-A-STRONG-KEY"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - sqlserver
+
+  sqlserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.sqlserver
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserverdata:/var/opt/mssql
+
+volumes:
+  sqlserverdata:
